@@ -1,3 +1,4 @@
+LLM - DeepSeek
 Сгенерируй синтетические данные для БД интернет-магазина в формате CSV с заголовками. 
 Таблицы и количество строк: 
 users (60), addresses (80), categories (25), products (60), orders (60), order_items (120), payments (55), shipments (55), suppliers (55), supplies (60), reviews (80), warehouses (50). 
