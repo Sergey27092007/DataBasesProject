@@ -11,7 +11,7 @@ GROUP BY p.product_id, p.name
 ORDER BY total_sold DESC
 LIMIT 5;
 
--- 2. Выручка по категориям товаров (с учетом вложенности)
+-- 2. Выручка по категориям товаров 
 WITH category_revenue AS (
     SELECT 
         c.name AS category_name,
@@ -48,7 +48,7 @@ AND u.user_id NOT IN (
     SELECT user_id FROM shop.reviews
 );
 
--- 4. Ранжирование пользователей по сумме их покупок (LTV - Lifetime Value)
+-- 4. Ранжирование пользователей по сумме их покупок
 SELECT 
     u.full_name,
     COUNT(o.order_id) AS orders_count,
@@ -59,7 +59,7 @@ JOIN shop.orders o ON u.user_id = o.user_id
 WHERE o.status IN ('Оплачен', 'Отгружен', 'Доставлен')
 GROUP BY u.user_id, u.full_name;
 
--- 5. Среднее время доставки заказов (в днях)
+-- 5. Среднее время доставки заказов в днях
 SELECT 
     ROUND(AVG(EXTRACT(EPOCH FROM (s.delivered_at - s.shipped_at)) / 86400), 1) AS avg_delivery_days
 FROM shop.shipments s
@@ -80,7 +80,7 @@ WHERE p.price > (
     WHERE p2.category_id = p.category_id
 );
 
--- 7. Накопительная сумма продаж по дням (Running Total)
+-- 7. Накопительная сумма продаж по дням 
 WITH daily_sales AS (
     SELECT 
         DATE(created_at) AS sale_date,
@@ -96,7 +96,7 @@ SELECT
 FROM daily_sales
 ORDER BY sale_date;
 
--- 8. Полная информация по заказу (Клиент, сумма, статус оплаты, статус доставки)
+-- 8. Полная информация по заказу Клиент, сумма, статус оплаты, статус доставки
 SELECT 
     o.order_id,
     u.full_name AS customer,
@@ -111,7 +111,7 @@ LEFT JOIN shop.shipments s ON o.order_id = s.order_id
 ORDER BY o.created_at DESC
 LIMIT 20;
 
--- 9. Иерархия категорий (Родитель -> Дочерняя)
+-- 9. Иерархия категорий 
 SELECT 
     child.category_id AS child_id,
     child.name AS child_category,
@@ -120,7 +120,7 @@ SELECT
 FROM shop.categories child
 LEFT JOIN shop.categories parent ON child.parent_id = parent.category_id;
 
--- 10. Постоянные клиенты (сделали более 2 успешных заказов)
+-- 10. Постоянные клиенты (сделали более 2 заказов)
 SELECT 
     u.full_name,
     COUNT(o.order_id) AS successful_orders
@@ -181,7 +181,7 @@ SELECT
     (SELECT p.name FROM shop.supplies su JOIN shop.products p ON su.product_id = p.product_id WHERE su.supplier_id = s.supplier_id ORDER BY su.purchase_price ASC LIMIT 1) AS cheapest_supply
 FROM shop.suppliers s;
 
--- 15. Анализ способов оплаты: сколько раз использовался каждый способ и на какую сумму
+-- 15. Сколько раз использовался каждый способ и на какую сумму
 SELECT 
     method,
     COUNT(*) AS usage_count,
